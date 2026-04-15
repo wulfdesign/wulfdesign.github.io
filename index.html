@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Larry James | Creative Technologist & Systems Architect</title>
+    <meta name="description" content="30 years of building systems that didn't exist yet — from compliance pipelines in the 90s to agentic AI workflows and immersive XR experiences today.">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;600;700;800&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --void: #080810;
+            --deep: #0d0d1a;
+            --surface: #12121f;
+            --lift: #1a1a2e;
+            --border: rgba(255,255,255,0.07);
+            --border-bright: rgba(255,255,255,0.14);
+            --amber: #e8a045;
+            --amber-dim: rgba(232,160,69,0.12);
+            --amber-glow: rgba(232,160,69,0.25);
+            --teal: #4ecdc4;
+            --teal-dim: rgba(78,205,196,0.08);
+            --text: #e8e4dc;
+            --text-soft: #a09a8e;
+            --text-muted: #5e5a52;
+            --white: #f5f0e8;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--void);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ── STAR FIELD ── */
+        .starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .starfield::before,
+        .starfield::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 25% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 40% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 55% 80%, rgba(255,255,255,0.25) 0%, transparent 100%),
+                radial-gradient(1px 1px at 70% 10%, rgba(255,255,255,0.35) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 80% 50%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 90% 75%, rgba(255,255,255,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 15% 90%, rgba(255,255,255,0.2) 0%, transparent 100%),
+                radial-gradient(1px 1px at 35% 45%, rgba(255,255,255,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 62% 22%, rgba(255,255,255,0.25) 0%, transparent 100%),
+                radial-gradient(1px 1px at 77% 88%, rgba(255,255,255,0.2) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 92% 35%, rgba(255,255,255,0.45) 0%, transparent 100%),
+                radial-gradient(1px 1px at 48% 65%, rgba(255,255,255,0.2) 0%, transparent 100%),
+                radial-gradient(1px 1px at 5% 42%, rgba(255,255,255,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 88% 18%, rgba(255,255,255,0.35) 0%, transparent 100%);
+        }
+
+        .starfield::after {
+            background-image:
+                radial-gradient(1px 1px at 18% 28%, rgba(232,160,69,0.2) 0%, transparent 100%),
+                radial-gradient(1px 1px at 67% 55%, rgba(78,205,196,0.15) 0%, transparent 100%),
+                radial-gradient(1px 1px at 83% 72%, rgba(232,160,69,0.15) 0%, transparent 100%),
+                radial-gradient(1px 1px at 33% 85%, rgba(255,255,255,0.2) 0%, transparent 100%),
+                radial-gradient(1px 1px at 52% 12%, rgba(255,255,255,0.25) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 7% 67%, rgba(255,255,255,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 95% 90%, rgba(255,255,255,0.2) 0%, transparent 100%),
+                radial-gradient(1px 1px at 44% 38%, rgba(255,255,255,0.15) 0%, transparent 100%),
+                radial-gradient(1px 1px at 71% 3%, rgba(255,255,255,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 29% 72%, rgba(255,255,255,0.2) 0%, transparent 100%);
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(8,8,16,0.95) 0%, transparent 100%);
+        }
+
+        .nav-mark {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--amber);
+            letter-spacing: 0.12em;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--amber); }
+
+        /* ── SECTIONS ── */
+        .wrap {
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            padding: 120px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-eyebrow {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-eyebrow::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--amber);
+            opacity: 0.5;
+        }
+
+        h2.section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--white);
+            margin-bottom: 60px;
+            line-height: 1.15;
+        }
+
+        h2.section-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 100px;
+            position: relative;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: -60px; right: -60px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border-bright), transparent);
+        }
+
+        .hero-orbit {
+            position: absolute;
+            right: -100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            border: 1px solid rgba(232,160,69,0.06);
+            pointer-events: none;
+        }
+
+        .hero-orbit::before {
+            content: '';
+            position: absolute;
+            inset: 60px;
+            border-radius: 50%;
+            border: 1px solid rgba(78,205,196,0.06);
+        }
+
+        .hero-orbit::after {
+            content: '';
+            position: absolute;
+            inset: 140px;
+            border-radius: 50%;
+            border: 1px solid rgba(232,160,69,0.04);
+        }
+
+        .hero-eyebrow {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 9vw, 7.5rem);
+            font-weight: 300;
+            line-height: 0.92;
+            color: var(--white);
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-name span {
+            display: block;
+            font-style: italic;
+            color: var(--amber);
+        }
+
+        .hero-descriptor {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-soft);
+            max-width: 560px;
+            line-height: 1.75;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.6s forwards;
+        }
+
+        .hero-philosophy {
+            border-left: 2px solid var(--amber);
+            padding-left: 24px;
+            max-width: 520px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-soft);
+            line-height: 1.65;
+            margin-bottom: 56px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.8s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 1s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--amber);
+            color: var(--void);
+        }
+
+        .btn-primary:hover {
+            background: #f0b060;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px var(--amber-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-bright);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── FEATURED PROJECTS ── */
+        .featured-project {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            transition: border-color 0.3s;
+        }
+
+        .featured-project:hover { border-color: var(--border-bright); }
+
+        .featured-project.reverse { direction: rtl; }
+        .featured-project.reverse > * { direction: ltr; }
+
+        .project-visual {
+            position: relative;
+            min-height: 360px;
+            overflow: hidden;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Lunar Flyby XR visual */
+        .visual-lunar {
+            background: radial-gradient(circle at 30% 40%, #1a1a3e 0%, #080818 60%, #000008 100%);
+        }
+
+        .visual-lunar::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 35%, #d4cfc0 0%, #8a8070 40%, #4a4038 100%);
+            box-shadow: 0 0 60px rgba(212,207,192,0.15), inset -20px -10px 40px rgba(0,0,0,0.6);
+        }
+
+        .visual-lunar::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            border: 1px solid rgba(212,207,192,0.08);
+            animation: orbit 8s linear infinite;
+        }
+
+        .lunar-craft {
+            position: absolute;
+            top: calc(50% - 100px);
+            left: calc(50% + 100px * 0.707);
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--teal);
+            box-shadow: 0 0 12px var(--teal);
+            transform-origin: -100px 100px;
+            animation: orbit 8s linear infinite;
+        }
+
+        .lunar-trail {
+            position: absolute;
+            top: 30%; left: 10%;
+            width: 80%; height: 40%;
+            border-radius: 50%;
+            border-top: 1px dashed rgba(78,205,196,0.15);
+            border-right: none;
+            border-bottom: none;
+            border-left: none;
+            transform: rotate(-15deg);
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg) translate(100px) rotate(0deg); }
+            to { transform: rotate(360deg) translate(100px) rotate(-360deg); }
+        }
+
+        /* UpLiftVR visual */
+        .visual-upliftvr {
+            background: linear-gradient(135deg, #0a1628 0%, #0d2040 50%, #081018 100%);
+            overflow: hidden;
+        }
+
+        .visual-upliftvr::before {
+            content: '';
+            position: absolute;
+            bottom: -40px; left: -40px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(232,160,69,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .eclipse-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 50%, #ff6b35 0%, #e8a045 30%, #d4600a 60%, #1a0800 100%);
+            box-shadow:
+                0 0 40px rgba(232,80,10,0.4),
+                0 0 80px rgba(232,80,10,0.2),
+                inset 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .eclipse-corona {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, transparent 35%, rgba(232,160,69,0.08) 50%, transparent 70%);
+        }
+
+        /* VRMakerDome visual */
+        .visual-dome {
+            background: radial-gradient(circle at bottom, #0d2b35 0%, #080810 80%);
+            align-items: flex-end;
+            padding-bottom: 20px;
+        }
+
+        .dome-wireframe {
+            width: 260px;
+            height: 130px;
+            border-radius: 130px 130px 0 0;
+            border: 2px solid var(--teal);
+            box-shadow: 0 0 30px var(--teal-dim), inset 0 0 20px var(--teal-dim);
+            position: relative;
+            background: 
+                linear-gradient(60deg, transparent 48%, rgba(78,205,196,0.3) 49%, rgba(78,205,196,0.3) 51%, transparent 52%),
+                linear-gradient(-60deg, transparent 48%, rgba(78,205,196,0.3) 49%, rgba(78,205,196,0.3) 51%, transparent 52%),
+                linear-gradient(90deg, transparent 49%, rgba(78,205,196,0.3) 50%, transparent 51%);
+            background-size: 40px 100%;
+            opacity: 0.8;
+        }
+
+        .dome-wireframe::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--teal);
+            box-shadow: 0 0 15px var(--teal);
+        }
+
+        .project-info {
+            padding: 48px;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-type {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 14px;
+        }
+
+        .project-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .project-info p {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .ptag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.68rem;
+            padding: 4px 10px;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            background: var(--lift);
+            letter-spacing: 0.05em;
+        }
+
+        /* ── CARD GRID (no images) ── */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 0;
+        }
+
+        @media (min-width: 1024px) {
+            .card-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 36px 32px;
+            transition: border-color 0.3s, transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--amber), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--border-bright);
+            transform: translateY(-4px);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card-icon {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.65rem;
+            color: var(--amber);
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+            opacity: 0.7;
+        }
+
+        .card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* ── TIMELINE / DEEP LORE ── */
+        .timeline {
+            position: relative;
+            padding-left: 48px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 8px; bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--amber), transparent);
+            opacity: 0.3;
+        }
+
+        .tl-item {
+            margin-bottom: 52px;
+            position: relative;
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -52px;
+            top: 8px;
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            background: var(--amber);
+            opacity: 0.6;
+            box-shadow: 0 0 12px var(--amber-glow);
+        }
+
+        .tl-era {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            color: var(--amber);
+            opacity: 0.7;
+            margin-bottom: 6px;
+        }
+
+        .tl-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .tl-item p {
+            font-size: 0.88rem;
+            color: var(--text-soft);
+            line-height: 1.75;
+            max-width: 600px;
+        }
+
+        /* ── SKILLS ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .skill-col h4 {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-col ul {
+            list-style: none;
+        }
+
+        .skill-col li {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-col li::before {
+            content: '›';
+            color: var(--amber);
+            opacity: 0.5;
+            font-size: 1rem;
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-glow {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .contact-glow::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, var(--amber-dim) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .contact-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .contact-availability {
+            font-size: 1rem;
+            color: var(--text-soft);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.75;
+        }
+
+        .contact-availability span {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--text-soft);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            transition: all 0.2s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+            background: var(--amber-dim);
+        }
+
+        .contact-link svg {
+            width: 14px; height: 14px;
+            fill: currentColor;
+        }
+
+        .footer-line {
+            margin-top: 60px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+        }
+
+        /* ── DIVIDER ── */
+        .section-rule {
+            border: none;
+            border-top: 1px solid var(--border);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            nav { padding: 16px 28px; }
+            .nav-links { display: none; }
+            section { padding: 80px 28px; }
+            .featured-project,
+            .featured-project.reverse { grid-template-columns: 1fr; direction: ltr; }
+            .project-visual { min-height: 240px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr 1fr; }
+            h2.section-title { font-size: 2.2rem; }
+        }
+
+        @media (max-width: 600px) {
+            .skills-grid { grid-template-columns: 1fr; }
+            .hero-name { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="starfield"></div>
+
+<nav>
+    <a href="#" class="nav-mark">larry·james // portfolio</a>
+    <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#lore">Story</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="wrap">
+
+    <!-- ═══ HERO ═══ -->
+    <section id="hero">
+        <div class="hero-orbit"></div>
+        <div class="hero-eyebrow">Creative Technologist · Systems Architect · XR Pioneer</div>
+        <h1 class="hero-name">
+            Larry<br>
+            <span>James</span>
+        </h1>
+        <p class="hero-descriptor">
+            30 years of building systems that didn't exist yet — from compliance pipelines in the 1990s to agentic AI workflows and physics-driven XR experiences today. I understand systems from silicon to user experience, and I leave every environment meaningfully better than I found it.
+        </p>
+        <div class="hero-philosophy">
+            "If what you're building doesn't feel like magic from the outside, you're not pushing hard enough. From my side it looks like work — but I've never been able to stop."
+        </div>
+        <div class="hero-cta">
+            <!-- IMPORTANT: Make sure this PDF name matches the actual file you generated earlier! -->
+            <a href="Larry-James-Dobson_Anthropic-IT-Support_Resume.pdf" target="_blank" class="btn btn-primary">View IT Support Resume 📄</a>
+            <a href="#work" class="btn btn-outline">Explore My Work ↓</a>
+            <a href="https://filmfreeway.com/larryjames" target="_blank" class="btn btn-outline">FilmFreeway ↗</a>
+        </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ═══ FEATURED WORK ═══ -->
+    <section id="work">
+        <div class="section-eyebrow">Selected Work</div>
+        <h2 class="section-title">Built with<br><em>precision & wonder</em></h2>
+
+        <!-- Lunar Flyby XR -->
+        <div class="featured-project">
+            <div class="project-visual visual-lunar">
+                <div class="lunar-trail"></div>
+                <div class="lunar-craft"></div>
+            </div>
+            <div class="project-info">
+                <div class="project-type">WebXR · Physics Simulation · Three.js</div>
+                <h3>Lunar Flyby XR</h3>
+                <p>
+                    Real-time WebXR simulation of a lunar flyby trajectory using Newtonian N-body orbital mechanics, complete with real atmospheric re-entry and landing physics. The Moon, Earth, and spacecraft interact through genuine gravitational physics — not scripted animation. Built for seamless cross-media deployment spanning desktop, mobile, and immersive XR. A highly accessible experience that makes the visceral scale of space available to everyone, regardless of their hardware capabilities.
+                </p>
+                <div class="project-tags">
+                    <span class="ptag">Three.js</span>
+                    <span class="ptag">WebXR</span>
+                    <span class="ptag">Cross-Platform</span>
+                    <span class="ptag">Accessible XR</span>
+                    <span class="ptag">N-body Physics</span>
+                </div>
+                <a href="https://github.com/wulfdesign/lunar-flyby-xr" target="_blank" class="btn btn-outline">View on GitHub ↗</a>
+            </div>
+        </div>
+
+        <!-- UpLiftVR / High Desert Eclipse -->
+        <div class="featured-project reverse">
+            <div class="project-visual visual-upliftvr">
+                <div class="eclipse-corona"></div>
+                <div class="eclipse-ring"></div>
+            </div>
+            <div class="project-info">
+                <div class="project-type">Immersive VR · Documentary · Meta Quest</div>
+                <h3>UpLiftVR Studios</h3>
+                <p>
+                    Creator of immersive documentary and interactive experiences featured at the <strong>Seattle International Film Festival (SIFF)</strong>, <strong>Tacoma Film Festival</strong>, and <strong>KremFest Music Festival</strong>.
+                    <br><br>
+                    <em><a href="https://youtu.be/FHIc24WiViY" target="_blank" style="color: inherit; text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 3px;">'Maiden Flight' Balloon Ride</a>:</em> <em>“One of the most powerful experiences in the [SIFF] VR-Zone isn’t a film but a piece of whimsical semi-interactive entertainment”</em> — The Seattle Times. Also featured on Evening Magazine for our custom physical balloon basket buildout, it is currently being packaged for public Meta Quest distribution.
+                    <br><br>
+                    <em><a href="https://youtu.be/fzcFw_33iC8" target="_blank" style="color: inherit; text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 3px;">High Desert Eclipse</a>:</em> A 4K 360° VR documentary capturing a total solar eclipse. Watch the Moon's shadow transform an entire scenic horizon from day into twilight as sunrise and sunset happen simultaneously. The full immersive experience is available on the Meta Quest store. 
+                </p>
+                <div class="project-tags">
+                    <span class="ptag">360° Video</span>
+                    <span class="ptag">SIFF Alumni</span>
+                    <span class="ptag">Tacoma FF</span>
+                    <span class="ptag">KremFest</span>
+                    <span class="ptag">Unreal Engine</span>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="https://upliftvr.itch.io" target="_blank" class="btn btn-outline">UpLiftVR.itch.io ↗</a>
+                    <a href="https://filmfreeway.com/larryjames" target="_blank" class="btn btn-outline">FilmFreeway ↗</a>
+                    <a href="https://youtu.be/78UBWRtm5QQ" target="_blank" class="btn btn-outline">Evening Magazine Feature ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- VRMakerDome -->
+        <div class="featured-project">
+            <div class="project-visual visual-dome">
+                <div class="dome-wireframe"></div>
+            </div>
+            <div class="project-info">
+                <div class="project-type">Live XR Installation · Hardware Fleet · Event Ops</div>
+                <h3>VRMakerDome</h3>
+                <p>
+                    Engineered and operated a live immersive XR installation space. Long before commercial VR arcades were common, the VRMakerDome brought room-scale virtual reality directly to public festivals as well as large and small private events.
+                    <br><br>
+                    Providing dedicated VR technical support across these diverse environments ultimately led to directing the entire XR exhibition for KremFest. Scaling up to full festival operations required solving complex on-the-ground challenges: coordinating fleet hardware deployment, managing curation and submissions, handling robust local network logistics, and performing real-time troubleshooting under pressure.
+                </p>
+                <div class="project-tags">
+                    <span class="ptag">Event Operations</span>
+                    <span class="ptag">Hardware Management</span>
+                    <span class="ptag">Public Exhibition</span>
+                    <span class="ptag">Network Logistics</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card grid (Reduced to 3 for balance) -->
+        <div class="card-grid" style="margin-top: 32px;">
+
+            <div class="card">
+                <div class="card-icon">// AGENTIC PIPELINE</div>
+                <h3>IP Automation Engine</h3>
+                <p>Built custom web-scraping and agentic data retrieval tools to automate USPTO federal trademark database queries for a leading IP law firm — reducing project timelines by 50% while maintaining strict legal compliance.</p>
+                <div class="project-tags" style="margin-bottom:20px;">
+                    <span class="ptag">Web Scraping</span>
+                    <span class="ptag">SQL Server</span>
+                    <span class="ptag">Workflow Eng</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">// SYSTEMS COMPLIANCE</div>
+                <h3>Y2K Compliance Infrastructure</h3>
+                <p>Solo architect and operator for Y2K compliance across 1,500 medical staff at Fred Hutch Cancer Center. Built the full data pipeline from scratch — ETL, reporting, external manufacturer outreach, and weekly executive-level status reporting. Access/VBA + web scraping, 1999.</p>
+                <div class="project-tags" style="margin-bottom:20px;">
+                    <span class="ptag">Access / VBA</span>
+                    <span class="ptag">ETL Pipeline</span>
+                    <span class="ptag">Healthcare IT</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">// INFRASTRUCTURE</div>
+                <h3>Community XR Lab</h3>
+                <p>Orchestrated a $75k hardware acquisition for $10k through strategic sourcing. Deployed 50+ high-performance workstations simultaneously across multiple sites — hardware selection, imaging, configuration, and network backbone for production Unreal Engine pipelines.</p>
+                <div class="project-tags" style="margin-bottom:20px;">
+                    <span class="ptag">Fleet Deployment</span>
+                    <span class="ptag">Network Arch</span>
+                    <span class="ptag">Mentorship</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ═══ DEEP LORE ═══ -->
+    <section id="lore">
+        <div class="section-eyebrow">The Story</div>
+        <h2 class="section-title">Engineering is<br><em>a reflex</em></h2>
+
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-era">Age 6 → Ongoing</div>
+                <h4>Born Into Systems Thinking</h4>
+                <p>Grew up managing complex store operations, remote water systems, and power infrastructure for a Cascade Mountain resort. The instinct to understand how everything connects — and fix what doesn't — has never been optional. It's just how I'm wired.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-era">1990s</div>
+                <h4>Pioneer of Agentic Workflows</h4>
+                <p>Built web-scraping pipelines and automated data retrieval systems before the vocabulary existed for it. Designed multi-source ETL systems with Access and VBA. Reached outside organizational walls to retrieve external data, track it, and close loops — at scale, solo, under deadline. The tools have changed dramatically since then. The instinct hasn't moved an inch.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-era">2010s → Present</div>
+                <h4>GWMP WiFi — Community ISP Founder</h4>
+                <p>Bootstrapped and operated a community-funded ISP serving a 70-slip marina for over a decade. 99.9% uptime. On-call, solo, sustained. Built the infrastructure when no one else would, and kept it running through every failure mode imaginable.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-era">Early 2010s</div>
+                <h4>VRMakerDome & 3D Printing Pioneer</h4>
+                <p>Founding member of the Seattle Makerbot Users Group (SMUGr) and early evangelist for the RepRap open-source 3D printing movement. Also engineered the VRMakerDome, an early public XR space bringing room-scale virtual reality hardware to public festivals. Always in the first wave of tools that feel like magic before they become obvious.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-era">2017 → Present</div>
+                <h4>XR & Generative AI Film</h4>
+                <p>Technical director and lead developer at UpLiftVR Studios. Exhibited work at the Seattle International Film Festival (SIFF), Tacoma Film Festival, and KremFest, with features in The Seattle Times and Evening Magazine. Currently integrating generative AI into narrative film pipelines — building agentic workflows for automated asset generation and immersive storytelling.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-era">The Long Arc</div>
+                <h4>The Voyager Mindset</h4>
+                <p>Rebuilt an oceanic-ready sailboat from bare hull to custom-engineered marine systems — a full-lifecycle reconstruction requiring systems thinking across mechanical, electrical, structural, and navigation domains simultaneously. Extreme resilience. Total ownership. No one else's problem to solve.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ═══ SKILLS ═══ -->
+    <section id="skills">
+        <div class="section-eyebrow">Technical Toolkit</div>
+        <h2 class="section-title">Built for<br><em>every layer</em></h2>
+
+        <div class="skills-grid">
+            <div class="skill-col">
+                <h4>IT & Infrastructure</h4>
+                <ul>
+                    <li>macOS / MDM</li>
+                    <li>Google Workspace</li>
+                    <li>Slack Administration</li>
+                    <li>SSO / MFA / IAM</li>
+                    <li>Network Architecture</li>
+                    <li>DNS / DHCP / VPN</li>
+                    <li>Citrix / Remote Access</li>
+                    <li>Linux / NT</li>
+                </ul>
+            </div>
+            <div class="skill-col">
+                <h4>Automation & AI</h4>
+                <ul>
+                    <li>Agentic Pipelines</li>
+                    <li>Generative AI Tools</li>
+                    <li>Gemini CLI</li>
+                    <li>Web Scraping</li>
+                    <li>Workflow Engineering</li>
+                    <li>Bash / Python</li>
+                    <li>VBA / Access</li>
+                    <li>ETL Systems</li>
+                </ul>
+            </div>
+            <div class="skill-col">
+                <h4>XR & Creative Tech</h4>
+                <ul>
+                    <li>WebXR / Three.js</li>
+                    <li>Unreal Engine</li>
+                    <li>Meta Quest Development</li>
+                    <li>360° Video Production</li>
+                    <li>N-body Physics Sim</li>
+                    <li>Generative AI Film</li>
+                    <li>Blender / Rhino3D</li>
+                    <li>CAD / 3D Printing</li>
+                </ul>
+            </div>
+            <div class="skill-col">
+                <h4>Data & Compliance</h4>
+                <ul>
+                    <li>SQL Server</li>
+                    <li>Logic Auditing</li>
+                    <li>Risk Assessment</li>
+                    <li>Healthcare IT</li>
+                    <li>Audit Trails</li>
+                    <li>Documentation</li>
+                    <li>Executive Reporting</li>
+                    <li>Regulatory Compliance</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ═══ CONTACT ═══ -->
+    <section id="contact">
+        <div class="section-eyebrow">Let's Connect</div>
+        <div class="contact-glow">
+            <div class="contact-name">Larry James</div>
+        </div>
+        <p class="contact-availability">
+            Seattle, WA · Hybrid / Remote<br>
+            <span>Open to the right employment opportunities, full-stack development, and XR contract work.</span><br><br>
+            I architect and build from my home base and generally avoid travel—though I'm always willing to make an exception for the right project (like an invite to deploy a live immersive experience to the Las Vegas Sphere complex). Whether you need a seasoned systems operations engineer or a creative technologist, reach out on LinkedIn to discuss your next big swing.
+        </p>
+
+        <div class="contact-links">
+            <a href="https://linkedin.com/in/wulfdesignstudios" target="_blank" class="contact-link">
+                <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                Message me on LinkedIn
+            </a>
+            <a href="https://github.com/wulfdesign" target="_blank" class="contact-link">
+                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                GitHub
+            </a>
+            <a href="https://youtube.com/@UpLiftVR" target="_blank" class="contact-link">
+                <svg viewBox="0 0 24 24"><path d="M21.582 6.186a2.665 2.665 0 0 0-1.874-1.889C18.053 3.84 12 3.84 12 3.84s-6.053 0-7.708.457a2.66 2.66 0 0 0-1.874 1.889C1.96 7.85 1.96 12 1.96 12s0 4.15.458 5.814a2.665 2.665 0 0 0 1.874 1.889c1.655.457 7.708.457 7.708.457s6.053 0 7.708-.457a2.66 2.66 0 0 0 1.874-1.889C22.04 16.15 22.04 12 22.04 12s0-4.15-.458-5.814zM9.99 15.44v-6.88l6.108 3.44-6.108 3.44z"/></svg>
+                YouTube
+            </a>
+            <a href="https://upliftvr.itch.io" target="_blank" class="contact-link">
+                <svg viewBox="0 0 24 24"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.886v1.203c0 1.515 1.42 2.832 2.718 2.832 1.554 0 2.85-1.287 2.85-2.8 0 1.513 1.263 2.8 2.817 2.8 1.554 0 2.78-1.287 2.78-2.8 0 1.513 1.33 2.8 2.885 2.8h.032c1.554 0 2.885-1.287 2.885-2.8 0 1.513 1.226 2.8 2.78 2.8 1.554 0 2.817-1.287 2.817-2.8 0 1.513 1.296 2.8 2.85 2.8C23.58 8.921 25 7.604 25 6.089V4.886c-.02-.558-2.08-2.925-3.13-3.548C21.87 1.338 3.13 1.338 3.13 1.338zM8 11.01v8.99H2v-8.5c.617.314 1.295.5 2.017.5.94 0 1.796-.312 2.48-.832.467.35.993.607 1.503.832zm6 0v8.99h-4V11.5c.51-.225 1.036-.482 1.503-.832.684.52 1.54.832 2.48.832.722 0 1.4-.186 2.017-.5V20H14zm6 0c.51-.225 1.036-.482 1.503-.832.684.52 1.54.832 2.48.832.722 0 1.4-.186 2.017-.5v8.49H20v-8.99-.001z"/></svg>
+                UpLiftVR.itch.io
+            </a>
+            <a href="https://filmfreeway.com/larryjames" target="_blank" class="contact-link">
+                <svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+                FilmFreeway
+            </a>
+            <a href="https://docs.google.com/document/d/1rfu56jaxxOaPFvgQzFtJlYsBWYaK6tumTGwWEnZGzyQ/edit?usp=sharing" target="_blank" class="contact-link">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                Press Kit / EPK
+            </a>
+        </div>
+
+        <div class="footer-line">
+            © 2026 Larry James / Wulf Design Studios &nbsp;·&nbsp; Built with precision &nbsp;·&nbsp; Seattle, WA
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
